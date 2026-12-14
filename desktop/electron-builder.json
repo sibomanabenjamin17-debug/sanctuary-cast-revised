@@ -1,0 +1,40 @@
+{
+  "appId": "org.sanctuarycast.studio",
+  "productName": "SanctuaryCast",
+  "copyright": "Copyright © SanctuaryCast",
+  "asar": false,
+  "directories": {
+    "output": "release",
+    "buildResources": "build"
+  },
+  "files": [
+    "main.cjs",
+    "preload.cjs",
+    "app/**/*",
+    "build/**/*"
+  ],
+  "win": {
+    "icon": "build/icon.png",
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      },
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ],
+    "artifactName": "${productName}-${target}-${version}.${ext}"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "SanctuaryCast"
+  },
+  "portable": {
+    "artifactName": "SanctuaryCast-Portable.exe"
+  }
+}

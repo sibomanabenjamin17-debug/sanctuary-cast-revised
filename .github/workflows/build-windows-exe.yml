@@ -1,0 +1,27 @@
+name: Build Windows Desktop EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build-windows-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run build
+      - run: npm run build:desktop
+      - working-directory: desktop
+        run: |
+          npm install
+          npx electron-builder --win nsis portable --config electron-builder.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SanctuaryCast-Windows-EXE
+          path: |
+            desktop/release/*.exe

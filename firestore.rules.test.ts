@@ -1,0 +1,101 @@
+/**
+ * Security rules verification checklist & payload suite for SanctuaryCast.
+ * Run against Firebase Rules Unit Testing emulator when available.
+ */
+
+export const DIRTY_DOZEN_PAYLOADS = [
+  {
+    name: '1. Unauthenticated read on sermon',
+    path: '/users/userA/sermons/sermon_1',
+    auth: null,
+    operation: 'get',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '2. Unverified email creating UserRoot',
+    path: '/users/userA',
+    auth: { uid: 'userA', email_verified: false },
+    operation: 'create',
+    payload: { ownerId: 'userA', displayName: 'Test', churchName: 'Grace' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '3. Cross-tenant PII read',
+    path: '/users/userA/private/info',
+    auth: { uid: 'userB', email_verified: true },
+    operation: 'get',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '4. Identity spoofing ownerId mismatch',
+    path: '/users/userA/sermons/sermon_1',
+    auth: { uid: 'userA', email_verified: true },
+    operation: 'create',
+    payload: { ownerId: 'userB', title: 'Spoofed' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '5. Shadow field injection (isVerified)',
+    path: '/users/userA/themes/theme_1',
+    auth: { uid: 'userA', email_verified: true },
+    operation: 'create',
+    payload: { ownerId: 'userA', name: 'Gold', isVerified: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '6. Orphaned subcollection write without parent UserRoot',
+    path: '/users/orphanUser/sermons/sermon_1',
+    auth: { uid: 'orphanUser', email_verified: true },
+    operation: 'create',
+    payload: { ownerId: 'orphanUser', title: 'Orphan' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '7. Immutable ownerId mutation on update',
+    path: '/users/userA/sermons/sermon_1',
+    auth: { uid: 'userA', email_verified: true },
+    operation: 'update',
+    payload: { ownerId: 'userB' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '8. Client-forged timestamp on create',
+    path: '/users/userA/socialItems/item_1',
+    auth: { uid: 'userA', email_verified: true },
+    operation: 'create',
+    payload: { createdAt: '2020-01-01T00:00:00Z' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '9. Path variable ID poisoning (>128 chars)',
+    path: `/users/userA/sermons/${'a'.repeat(140)}`,
+    auth: { uid: 'userA', email_verified: true },
+    operation: 'create',
+    payload: { ownerId: 'userA', title: 'Long ID' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '10. Oversized message DoW (>600 chars)',
+    path: '/users/userA/socialItems/item_2',
+    auth: { uid: 'userA', email_verified: true },
+    operation: 'create',
+    payload: { ownerId: 'userA', message: 'x'.repeat(605) },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '11. Unbounded sermon cues array (>80 items)',
+    path: '/users/userA/sermons/sermon_2',
+    auth: { uid: 'userA', email_verified: true },
+    operation: 'create',
+    payload: { ownerId: 'userA', cues: Array.from({ length: 85 }, () => ({})) },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '12. Terminal state mutation on dismissed SocialItem',
+    path: '/users/userA/socialItems/dismissed_1',
+    auth: { uid: 'userA', email_verified: true },
+    operation: 'update',
+    payload: { status: 'approved' },
+    expected: 'PERMISSION_DENIED',
+  },
+];

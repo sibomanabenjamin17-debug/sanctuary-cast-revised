@@ -1,0 +1,53 @@
+{
+  "id": "/",
+  "name": "SanctuaryCast Worship Studio",
+  "short_name": "Sanctuary",
+  "description": "Offline-ready live worship broadcast studio and OBS Studio scripture overlay controller.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0B0D11",
+  "theme_color": "#0B0D11",
+  "prefer_related_applications": false,
+  "categories": ["utilities", "productivity", "video"],
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "OBS Control Dock",
+      "short_name": "OBS Dock",
+      "description": "Open the live OBS Studio Control Dock",
+      "url": "/?mode=dock&room=MAIN01",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "OBS Browser Source",
+      "short_name": "OBS Output",
+      "description": "Open the 1920x1080 live overlay output",
+      "url": "/?mode=overlay&room=MAIN01",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

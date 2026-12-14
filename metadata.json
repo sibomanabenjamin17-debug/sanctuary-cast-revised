@@ -1,0 +1,10 @@
+{
+  "name": "Remix SanctuaryCast",
+  "description": "Free live worship broadcast studio and OBS Studio scripture overlay controller with multi-format Bible import, animated transitions, sermon script database, multi-camera switching, social feed moderation, and cloud-synced mobile remote control.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

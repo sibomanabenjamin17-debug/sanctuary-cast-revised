@@ -1,0 +1,19 @@
+{
+  "name": "sanctuarycast-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SanctuaryCast Offline Worship & OBS Broadcast Studio Desktop Application",
+  "author": "SanctuaryCast",
+  "license": "MIT",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis portable",
+    "dist:portable": "electron-builder --win portable",
+    "dist:dir": "electron-builder --win dir"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^25.1.8"
+  }
+}

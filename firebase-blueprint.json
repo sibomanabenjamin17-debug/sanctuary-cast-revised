@@ -1,0 +1,515 @@
+{
+  "entities": {
+    "UserRoot": {
+      "title": "User Studio Root",
+      "description": "Non-PII owner root record used to anchor all studio subcollections.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "churchName": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "displayName", "churchName", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "User Private Info",
+      "description": "Strictly isolated owner-only PII and personal connection preferences.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 254
+        },
+        "defaultObsUrl": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "email", "defaultObsUrl", "createdAt", "updatedAt"]
+    },
+    "Sermon": {
+      "title": "Sermon Script",
+      "description": "Sermon notes, speaker details, linked OBS scene, and ordered live presentation cues.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "speaker": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "series": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "serviceDate": {
+          "type": "string",
+          "maxLength": 24,
+          "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2})?$"
+        },
+        "keyPassage": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "ready", "archived"]
+        },
+        "obsScene": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 12000
+        },
+        "cues": {
+          "type": "array",
+          "description": "Bounded list of up to 80 sermon cues."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "speaker",
+        "series",
+        "serviceDate",
+        "keyPassage",
+        "status",
+        "obsScene",
+        "notes",
+        "cues",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OverlayTheme": {
+      "title": "Overlay Theme",
+      "description": "Custom reusable styling, background template, layout, and transition preset for OBS overlays.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "layout": {
+          "type": "string",
+          "enum": ["fullscreen", "lower-third", "upper-ribbon", "side-card", "dual-split"]
+        },
+        "transition": {
+          "type": "string",
+          "enum": ["crossfade", "rise", "blur", "slide", "scale", "word-reveal", "cut"]
+        },
+        "transitionMs": {
+          "type": "number"
+        },
+        "backgroundId": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "customBgUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "fontFamily": {
+          "type": "string",
+          "enum": ["serif", "sans", "mono"]
+        },
+        "fontSize": {
+          "type": "number"
+        },
+        "lineHeight": {
+          "type": "number"
+        },
+        "letterSpacing": {
+          "type": "number"
+        },
+        "textAlign": {
+          "type": "string",
+          "enum": ["left", "center", "right"]
+        },
+        "textColor": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "accentColor": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "panelColor": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "panelOpacity": {
+          "type": "number"
+        },
+        "backdropBlur": {
+          "type": "number"
+        },
+        "scrimOpacity": {
+          "type": "number"
+        },
+        "shadowStrength": {
+          "type": "number"
+        },
+        "borderRadius": {
+          "type": "number"
+        },
+        "showVerseNumbers": {
+          "type": "boolean"
+        },
+        "showTranslation": {
+          "type": "boolean"
+        },
+        "transparentBg": {
+          "type": "boolean"
+        },
+        "chromaKey": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "layout",
+        "transition",
+        "transitionMs",
+        "backgroundId",
+        "customBgUrl",
+        "fontFamily",
+        "fontSize",
+        "lineHeight",
+        "letterSpacing",
+        "textAlign",
+        "textColor",
+        "accentColor",
+        "panelColor",
+        "panelOpacity",
+        "backdropBlur",
+        "scrimOpacity",
+        "shadowStrength",
+        "borderRadius",
+        "showVerseNumbers",
+        "showTranslation",
+        "transparentBg",
+        "chromaKey",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SocialItem": {
+      "title": "Social Feed Item",
+      "description": "Moderated congregation prayer request or social stream comment for live broadcast overlays.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["youtube", "facebook", "instagram", "x", "prayer", "congregation"]
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "handle": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "shown", "dismissed"]
+        },
+        "starred": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "platform",
+        "author",
+        "handle",
+        "message",
+        "status",
+        "starred",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AutomationRule": {
+      "title": "Automation Rule",
+      "description": "Automated overlay and OBS Studio trigger rule.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "triggerType": {
+          "type": "string",
+          "enum": ["scene-change", "verse-live", "auto-clear", "loop-cues"]
+        },
+        "triggerValue": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "actionType": {
+          "type": "string",
+          "enum": ["set-layout", "clear-overlay", "obs-source-show", "obs-source-hide", "obs-scene-switch", "advance-cue"]
+        },
+        "actionValue": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "delaySeconds": {
+          "type": "number"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "triggerType",
+        "triggerValue",
+        "actionType",
+        "actionValue",
+        "delaySeconds",
+        "enabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CloudRoom": {
+      "title": "Cloud Broadcast Room",
+      "description": "Live cloud-synced broadcast state shared across the owner's desktop and remote mobile devices.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "roomCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 16,
+          "pattern": "^[A-Z0-9]+$"
+        },
+        "remotePin": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 12,
+          "pattern": "^[0-9]+$"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "activeCameraId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "activeSceneName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "isLiveVisible": {
+          "type": "boolean"
+        },
+        "isBlackout": {
+          "type": "boolean"
+        },
+        "isHoldLogo": {
+          "type": "boolean"
+        },
+        "activeThemeId": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "programTitle": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "programBody": {
+          "type": "string",
+          "maxLength": 2400
+        },
+        "programSubtitle": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "programKind": {
+          "type": "string",
+          "enum": ["verse", "point", "quote", "lower-third", "social", "announcement", "empty"]
+        },
+        "secondaryBody": {
+          "type": "string",
+          "maxLength": 2400
+        },
+        "secondaryLabel": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "roomCode",
+        "remotePin",
+        "label",
+        "activeCameraId",
+        "activeSceneName",
+        "isLiveVisible",
+        "isBlackout",
+        "isHoldLogo",
+        "activeThemeId",
+        "programTitle",
+        "programBody",
+        "programSubtitle",
+        "programKind",
+        "secondaryBody",
+        "secondaryLabel",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserRoot" },
+      "description": "Root anchor document for each authenticated studio owner (non-PII)."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated private owner-only PII document (docId: info)."
+    },
+    "/users/{userId}/sermons/{sermonId}": {
+      "schema": { "$ref": "#/entities/Sermon" },
+      "description": "Cloud-synced sermon notes and script cues."
+    },
+    "/users/{userId}/themes/{themeId}": {
+      "schema": { "$ref": "#/entities/OverlayTheme" },
+      "description": "Saved custom OBS broadcast overlay themes."
+    },
+    "/users/{userId}/socialItems/{itemId}": {
+      "schema": { "$ref": "#/entities/SocialItem" },
+      "description": "Moderated social feed messages and prayer requests."
+    },
+    "/users/{userId}/automationRules/{ruleId}": {
+      "schema": { "$ref": "#/entities/AutomationRule" },
+      "description": "Automated overlay and OBS scene trigger rules."
+    },
+    "/users/{userId}/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/CloudRoom" },
+      "description": "Cloud-synced live broadcast state for mobile remote control."
+    }
+  }
+}
